@@ -1,0 +1,156 @@
+canto,grupo,variante,logit_m,logit_ruido_m,top1
+A,referencia,copia,3.70,2.20,Brown-headed Cowbird
+A,modelo,sin válvula,1.80,2.39,Brown-headed Cowbird
+A,modelo,una fuente (todo a la izquierda),4.82,3.14,Brown-headed Cowbird
+A,modelo,una fuente (todo a la derecha),4.96,3.09,Brown-headed Cowbird
+A,modelo,sin tracto,4.63,2.92,Brown-headed Cowbird
+A,modelo,sin ataque abrupto (envolvente simétrica),3.66,2.41,Brown-headed Cowbird
+A,modelo,sin válvula + sin tracto,2.96,3.46,Brown-headed Cowbird
+A,modelo,sin válvula + una fuente,3.41,3.15,Brown-headed Cowbird
+A,modelo,sin tracto + una fuente,5.05,2.70,Brown-headed Cowbird
+A,modelo,sin válvula + sin tracto + una fuente,4.21,3.76,Brown-headed Cowbird
+A,modelo,"mínimo: sin válvula, tracto ni 2 fuentes; clusters f0 cte.",4.21,3.73,Brown-headed Cowbird
+A,partes,sin silbido,-8.03,-5.99,Red Knot
+A,partes,solo silbido,2.71,2.46,Brown-headed Cowbird
+A,partes,"solo silbido, sin válvula ni tracto",2.24,1.31,Brown-headed Cowbird
+A,partes,solo clusters (sin IPU ni silbido),-8.68,-7.12,Red Knot
+A,partes,sin IPU,3.18,2.03,Brown-headed Cowbird
+A,silbido,sin el arranque alto,0.53,0.32,Brown-headed Cowbird
+A,silbido,solo el arranque alto y la caída,-2.90,-3.28,White-tailed Eagle
+A,silbido,arranque bajado a la f0 de después,2.35,1.66,Brown-headed Cowbird
+A,silbido,sin la caída (dos notas),2.08,0.89,Brown-headed Cowbird
+A,silbido,contorno suavizado (sin saltos),3.37,1.98,Brown-headed Cowbird
+A,silbido,rampa lineal inicio-fin,-0.71,1.30,Brown-headed Cowbird
+A,silbido,rampa 6.2-9 kHz,-4.03,-2.85,White-tailed Eagle
+A,silbido,tono constante,-5.40,-4.27,Rufous-bellied Niltava
+A,silbido,contorno invertido,2.80,2.45,Brown-headed Cowbird
+A,clusters,clusters con f0 constante,3.51,2.07,Brown-headed Cowbird
+A,clusters,clusters todos a la izquierda (sin alternancia),4.91,2.98,Brown-headed Cowbird
+A,clusters,clusters todos a la derecha,4.96,3.09,Brown-headed Cowbird
+A,clusters,lados de los clusters intercambiados,3.49,2.19,Brown-headed Cowbird
+A,orden,orden de las notas invertido,4.01,3.20,Brown-headed Cowbird
+A,orden,audio invertido en el tiempo,3.20,3.07,Brown-headed Cowbird
+B,referencia,copia,2.52,2.45,Brown-headed Cowbird
+B,modelo,sin válvula,-2.45,-2.11,Brown-headed Cowbird
+B,modelo,una fuente (todo a la izquierda),4.31,2.03,Brown-headed Cowbird
+B,modelo,una fuente (todo a la derecha),4.41,2.26,Brown-headed Cowbird
+B,modelo,sin tracto,3.23,1.04,Brown-headed Cowbird
+B,modelo,sin ataque abrupto (envolvente simétrica),3.11,2.61,Brown-headed Cowbird
+B,modelo,sin válvula + sin tracto,-2.08,-1.82,Brown-headed Cowbird
+B,modelo,sin válvula + una fuente,-0.35,-1.11,Brown-headed Cowbird
+B,modelo,sin tracto + una fuente,5.20,2.28,Brown-headed Cowbird
+B,modelo,sin válvula + sin tracto + una fuente,-0.44,-1.16,Brown-headed Cowbird
+B,modelo,"mínimo: sin válvula, tracto ni 2 fuentes; clusters f0 cte.",-0.23,-0.86,Brown-headed Cowbird
+B,partes,sin silbido,-6.83,-4.62,Red Knot
+B,partes,solo silbido,0.98,-0.21,Brown-headed Cowbird
+B,partes,"solo silbido, sin válvula ni tracto",-1.97,-3.70,Wrenthrush
+B,partes,solo clusters (sin IPU ni silbido),-8.10,-6.50,Red Knot
+B,partes,sin IPU,2.62,1.85,Brown-headed Cowbird
+B,silbido,sin el arranque alto,-0.47,-1.51,Brown-headed Cowbird
+B,silbido,solo el arranque alto y la caída,-4.00,-4.01,Savannah Sparrow
+B,silbido,arranque bajado a la f0 de después,0.77,1.71,Brown-headed Cowbird
+B,silbido,sin la caída (dos notas),3.57,2.52,Brown-headed Cowbird
+B,silbido,contorno suavizado (sin saltos),2.25,2.76,Brown-headed Cowbird
+B,silbido,rampa lineal inicio-fin,-1.34,0.12,Brown-headed Cowbird
+B,silbido,rampa 6.2-9 kHz,-2.35,-0.91,Gray-winged Inca-Finch
+B,silbido,tono constante,-1.56,-1.01,Brown-headed Cowbird
+B,silbido,contorno invertido,2.46,2.61,Brown-headed Cowbird
+B,clusters,clusters con f0 constante,3.17,2.03,Brown-headed Cowbird
+B,clusters,clusters todos a la izquierda (sin alternancia),3.08,2.44,Brown-headed Cowbird
+B,clusters,clusters todos a la derecha,4.41,2.26,Brown-headed Cowbird
+B,clusters,lados de los clusters intercambiados,4.16,2.40,Brown-headed Cowbird
+B,orden,orden de las notas invertido,1.50,-1.34,Brown-headed Cowbird
+B,orden,audio invertido en el tiempo,0.40,1.30,Brown-headed Cowbird
+D,referencia,copia,3.12,1.39,Brown-headed Cowbird
+D,modelo,sin válvula,-0.82,-0.56,Brown-headed Cowbird
+D,modelo,una fuente (todo a la izquierda),3.77,1.47,Brown-headed Cowbird
+D,modelo,una fuente (todo a la derecha),3.77,2.03,Brown-headed Cowbird
+D,modelo,sin tracto,2.39,-0.11,Brown-headed Cowbird
+D,modelo,sin ataque abrupto (envolvente simétrica),3.46,1.22,Brown-headed Cowbird
+D,modelo,sin válvula + sin tracto,-0.08,-0.99,Brown-headed Cowbird
+D,modelo,sin válvula + una fuente,-0.91,-1.47,Brown-headed Cowbird
+D,modelo,sin tracto + una fuente,3.48,0.83,Brown-headed Cowbird
+D,modelo,sin válvula + sin tracto + una fuente,-0.77,-1.48,Brown-headed Cowbird
+D,modelo,"mínimo: sin válvula, tracto ni 2 fuentes; clusters f0 cte.",-0.56,-1.39,Brown-headed Cowbird
+D,partes,sin silbido,-5.93,-5.53,Pink-eared Duck
+D,partes,solo silbido,0.58,-3.11,Brown-headed Cowbird
+D,partes,"solo silbido, sin válvula ni tracto",-2.98,-5.66,Blue Dacnis
+D,partes,solo clusters (sin IPU ni silbido),-7.73,-6.79,White-tailed Eagle
+D,partes,sin IPU,1.95,-0.36,Brown-headed Cowbird
+D,silbido,sin el arranque alto,0.04,-2.20,Brown-headed Cowbird
+D,silbido,solo el arranque alto y la caída,-2.86,-2.70,Brown-headed Cowbird
+D,silbido,arranque bajado a la f0 de después,3.37,1.79,Brown-headed Cowbird
+D,silbido,sin la caída (dos notas),3.76,2.22,Brown-headed Cowbird
+D,silbido,contorno suavizado (sin saltos),2.22,1.05,Brown-headed Cowbird
+D,silbido,rampa lineal inicio-fin,-0.70,-0.75,Brown-headed Cowbird
+D,silbido,rampa 6.2-9 kHz,-2.18,-3.75,Brown-headed Cowbird
+D,silbido,tono constante,-1.19,-0.85,Brown-headed Cowbird
+D,silbido,contorno invertido,2.92,1.88,Brown-headed Cowbird
+D,clusters,clusters con f0 constante,2.84,1.12,Brown-headed Cowbird
+D,clusters,clusters todos a la izquierda (sin alternancia),3.66,1.90,Brown-headed Cowbird
+D,clusters,clusters todos a la derecha,3.77,2.03,Brown-headed Cowbird
+D,clusters,lados de los clusters intercambiados,3.24,1.44,Brown-headed Cowbird
+D,orden,orden de las notas invertido,2.09,0.64,Brown-headed Cowbird
+D,orden,audio invertido en el tiempo,-1.63,-0.11,Brown-headed Cowbird
+E,referencia,copia,4.23,4.12,Brown-headed Cowbird
+E,modelo,sin válvula,-2.42,-0.83,Brown-headed Cowbird
+E,modelo,una fuente (todo a la izquierda),4.24,3.92,Brown-headed Cowbird
+E,modelo,una fuente (todo a la derecha),3.90,3.55,Brown-headed Cowbird
+E,modelo,sin tracto,4.73,5.08,Brown-headed Cowbird
+E,modelo,sin ataque abrupto (envolvente simétrica),3.07,3.88,Brown-headed Cowbird
+E,modelo,sin válvula + sin tracto,-2.44,-0.75,White-browed Brushfinch
+E,modelo,sin válvula + una fuente,-3.05,-1.26,Wrenthrush
+E,modelo,sin tracto + una fuente,4.33,4.18,Brown-headed Cowbird
+E,modelo,sin válvula + sin tracto + una fuente,-2.68,-0.81,Wrenthrush
+E,modelo,"mínimo: sin válvula, tracto ni 2 fuentes; clusters f0 cte.",-3.44,-0.48,Wrenthrush
+E,partes,sin silbido,-1.80,-0.20,Brown-headed Cowbird
+E,partes,solo silbido,-1.00,-1.07,Gray-winged Inca-Finch
+E,partes,"solo silbido, sin válvula ni tracto",-5.93,-4.79,Wrenthrush
+E,partes,solo clusters (sin IPU ni silbido),-6.35,-4.49,Willet
+E,partes,sin IPU,3.48,2.71,Brown-headed Cowbird
+E,silbido,sin el arranque alto,4.23,4.12,Brown-headed Cowbird
+E,silbido,solo el arranque alto y la caída,-1.22,0.03,Brown-headed Cowbird
+E,silbido,arranque bajado a la f0 de después,4.23,4.12,Brown-headed Cowbird
+E,silbido,sin la caída (dos notas),4.22,4.45,Brown-headed Cowbird
+E,silbido,contorno suavizado (sin saltos),4.81,4.73,Brown-headed Cowbird
+E,silbido,rampa lineal inicio-fin,2.73,0.89,Brown-headed Cowbird
+E,silbido,rampa 6.2-9 kHz,2.15,1.68,Brown-headed Cowbird
+E,silbido,tono constante,-0.78,-0.55,Brown-headed Cowbird
+E,silbido,contorno invertido,5.02,4.89,Brown-headed Cowbird
+E,clusters,clusters con f0 constante,3.21,3.79,Brown-headed Cowbird
+E,clusters,clusters todos a la izquierda (sin alternancia),4.44,3.97,Brown-headed Cowbird
+E,clusters,clusters todos a la derecha,3.90,3.55,Brown-headed Cowbird
+E,clusters,lados de los clusters intercambiados,4.36,3.50,Brown-headed Cowbird
+E,orden,orden de las notas invertido,2.77,3.05,Brown-headed Cowbird
+E,orden,audio invertido en el tiempo,2.12,2.78,Brown-headed Cowbird
+C,referencia,copia,3.53,0.34,Brown-headed Cowbird
+C,modelo,sin válvula,1.89,-1.18,Brown-headed Cowbird
+C,modelo,una fuente (todo a la izquierda),4.05,1.00,Brown-headed Cowbird
+C,modelo,una fuente (todo a la derecha),4.43,2.00,Brown-headed Cowbird
+C,modelo,sin tracto,3.93,1.43,Brown-headed Cowbird
+C,modelo,sin ataque abrupto (envolvente simétrica),2.88,0.74,Brown-headed Cowbird
+C,modelo,sin válvula + sin tracto,2.46,-0.61,Brown-headed Cowbird
+C,modelo,sin válvula + una fuente,1.49,-0.92,Brown-headed Cowbird
+C,modelo,sin tracto + una fuente,5.39,3.01,Brown-headed Cowbird
+C,modelo,sin válvula + sin tracto + una fuente,2.09,-0.09,Brown-headed Cowbird
+C,modelo,"mínimo: sin válvula, tracto ni 2 fuentes; clusters f0 cte.",2.28,0.05,Brown-headed Cowbird
+C,partes,sin silbido,-6.07,-5.26,White-tailed Eagle
+C,partes,solo silbido,0.97,-1.74,Brown-headed Cowbird
+C,partes,"solo silbido, sin válvula ni tracto",0.22,-2.14,Brown-headed Cowbird
+C,partes,solo clusters (sin IPU ni silbido),-7.15,-6.15,White-tailed Eagle
+C,partes,sin IPU,2.34,0.02,Brown-headed Cowbird
+C,silbido,sin el arranque alto,3.53,0.34,Brown-headed Cowbird
+C,silbido,solo el arranque alto y la caída,-5.23,-4.84,Red Knot
+C,silbido,arranque bajado a la f0 de después,3.53,0.34,Brown-headed Cowbird
+C,silbido,sin la caída (dos notas),3.49,0.00,Brown-headed Cowbird
+C,silbido,contorno suavizado (sin saltos),0.80,-1.14,Brown-headed Cowbird
+C,silbido,rampa lineal inicio-fin,0.87,-1.73,Brown-headed Cowbird
+C,silbido,rampa 6.2-9 kHz,-2.22,-3.31,Gray-winged Inca-Finch
+C,silbido,tono constante,-4.46,-5.85,Bar-tailed Treecreeper
+C,silbido,contorno invertido,1.70,0.08,Brown-headed Cowbird
+C,clusters,clusters con f0 constante,3.44,0.40,Brown-headed Cowbird
+C,clusters,clusters todos a la izquierda (sin alternancia),4.47,1.46,Brown-headed Cowbird
+C,clusters,clusters todos a la derecha,4.43,2.00,Brown-headed Cowbird
+C,clusters,lados de los clusters intercambiados,3.54,0.33,Brown-headed Cowbird
+C,orden,orden de las notas invertido,-0.60,-2.19,Brown-headed Cowbird
+C,orden,audio invertido en el tiempo,-2.24,-1.43,Brown-headed Cowbird

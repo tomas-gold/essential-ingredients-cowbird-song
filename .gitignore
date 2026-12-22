@@ -1,0 +1,6 @@
+__pycache__/
+audio/
+modelo/*.tflite
+modelo/*.txt
+copiar/notas_reales.csv
+copiar/contornos_reales.csv

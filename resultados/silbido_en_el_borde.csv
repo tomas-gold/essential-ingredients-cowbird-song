@@ -1,0 +1,136 @@
+canto,factor_silbido,variante,logit_m,logit_ruido_m
+A,0.7763,borde,0.417,0.525
+A,0.7763,sin clusters (-40 dB),-0.634,-1.935
+A,0.7763,clusters -6 dB,0.562,-0.435
+A,0.7763,clusters +6 dB,0.054,1.057
+A,0.7763,sin válvula,-1.886,-0.735
+A,0.7763,sin tracto,1.568,1.766
+A,0.7763,una fuente (todo a la derecha),1.712,1.753
+A,0.7763,sin ataque abrupto (envolvente simétrica),0.976,0.841
+A,0.7763,mínimo,1.051,1.624
+A,0.7763,clusters f0 constante,0.385,0.159
+A,0.7763,clusters todos a la izquierda (sin alternancia),2.471,2.294
+A,0.7763,clusters todos a la derecha,1.712,1.753
+A,0.7763,lados intercambiados,0.646,0.892
+A,0.7763,f0 clusters x0.5,0.656,0.676
+A,0.7763,magnitud válvula x0.5,0.145,1.166
+A,0.7763,liberación x0.5,0.443,0.662
+A,0.7763,presión x0.5,0.037,0.199
+A,0.7763,c_q x0.5,0.567,0.486
+A,0.7763,b0 x0.5,0.426,0.541
+A,0.7763,f0 clusters x2.0,-3.603,-3.877
+A,0.7763,magnitud válvula x2.0,1.779,1.853
+A,0.7763,liberación x2.0,0.763,1.234
+A,0.7763,presión x2.0,1.362,1.124
+A,0.7763,c_q x2.0,0.034,-0.046
+A,0.7763,b0 x2.0,0.428,0.498
+B,0.8362,borde,1.478,1.673
+B,0.8362,sin clusters (-40 dB),0.049,-1.576
+B,0.8362,clusters -6 dB,1.456,0.592
+B,0.8362,clusters +6 dB,1.416,2.415
+B,0.8362,sin válvula,-3.515,-1.600
+B,0.8362,sin tracto,2.021,1.151
+B,0.8362,una fuente (todo a la derecha),3.583,2.087
+B,0.8362,sin ataque abrupto (envolvente simétrica),1.992,1.738
+B,0.8362,mínimo,-0.929,-0.235
+B,0.8362,clusters f0 constante,1.893,1.416
+B,0.8362,clusters todos a la izquierda (sin alternancia),2.223,1.731
+B,0.8362,clusters todos a la derecha,3.583,2.087
+B,0.8362,lados intercambiados,3.509,2.470
+B,0.8362,f0 clusters x0.5,0.258,0.730
+B,0.8362,magnitud válvula x0.5,1.035,1.326
+B,0.8362,liberación x0.5,0.841,1.332
+B,0.8362,presión x0.5,1.608,2.256
+B,0.8362,c_q x0.5,-0.844,-1.456
+B,0.8362,b0 x0.5,1.532,1.841
+B,0.8362,f0 clusters x2.0,-1.908,-1.661
+B,0.8362,magnitud válvula x2.0,0.586,1.034
+B,0.8362,liberación x2.0,0.895,1.381
+B,0.8362,presión x2.0,0.933,1.045
+B,0.8362,c_q x2.0,1.835,3.063
+B,0.8362,b0 x2.0,0.900,1.136
+C,0.7484,borde,0.245,-1.269
+C,0.7484,sin clusters (-40 dB),-0.633,-2.684
+C,0.7484,clusters -6 dB,0.148,-1.808
+C,0.7484,clusters +6 dB,0.211,-0.541
+C,0.7484,sin válvula,-1.912,-3.617
+C,0.7484,sin tracto,0.579,-0.354
+C,0.7484,una fuente (todo a la derecha),0.909,-0.642
+C,0.7484,sin ataque abrupto (envolvente simétrica),-0.054,-1.083
+C,0.7484,mínimo,-1.306,-2.365
+C,0.7484,clusters f0 constante,0.179,-1.345
+C,0.7484,clusters todos a la izquierda (sin alternancia),0.657,-0.902
+C,0.7484,clusters todos a la derecha,0.909,-0.642
+C,0.7484,lados intercambiados,0.249,-1.055
+C,0.7484,f0 clusters x0.5,-0.424,-1.886
+C,0.7484,magnitud válvula x0.5,0.499,-1.354
+C,0.7484,liberación x0.5,0.521,-0.854
+C,0.7484,presión x0.5,0.140,-1.918
+C,0.7484,c_q x0.5,-0.446,-1.984
+C,0.7484,b0 x0.5,0.342,-1.127
+C,0.7484,f0 clusters x2.0,-4.043,-4.846
+C,0.7484,magnitud válvula x2.0,-0.080,-1.843
+C,0.7484,liberación x2.0,0.112,-1.438
+C,0.7484,presión x2.0,-0.119,-1.711
+C,0.7484,c_q x2.0,0.769,-0.751
+C,0.7484,b0 x2.0,-0.055,-1.416
+D,0.7983,borde,0.314,-2.540
+D,0.7983,sin clusters (-40 dB),-2.946,-5.344
+D,0.7983,clusters -6 dB,-0.329,-3.874
+D,0.7983,clusters +6 dB,0.768,-1.225
+D,0.7983,sin válvula,-4.263,-5.657
+D,0.7983,sin tracto,0.659,-1.616
+D,0.7983,una fuente (todo a la derecha),0.963,-2.314
+D,0.7983,sin ataque abrupto (envolvente simétrica),0.475,-2.382
+D,0.7983,mínimo,-3.164,-4.606
+D,0.7983,clusters f0 constante,0.038,-2.880
+D,0.7983,clusters todos a la izquierda (sin alternancia),1.036,-1.894
+D,0.7983,clusters todos a la derecha,0.963,-2.314
+D,0.7983,lados intercambiados,0.238,-2.882
+D,0.7983,f0 clusters x0.5,-1.003,-2.846
+D,0.7983,magnitud válvula x0.5,0.753,-2.319
+D,0.7983,liberación x0.5,1.507,-1.723
+D,0.7983,presión x0.5,0.358,-2.566
+D,0.7983,c_q x0.5,-0.490,-3.652
+D,0.7983,b0 x0.5,0.421,-2.426
+D,0.7983,f0 clusters x2.0,-0.466,-2.476
+D,0.7983,magnitud válvula x2.0,-0.038,-2.080
+D,0.7983,liberación x2.0,0.263,-2.297
+D,0.7983,presión x2.0,-0.073,-3.135
+D,0.7983,c_q x2.0,1.401,-1.404
+D,0.7983,b0 x2.0,0.102,-2.775
+E,0.685,borde,0.541,-0.362
+E,0.685,sin clusters (-40 dB),-7.337,-7.097
+E,0.685,clusters -6 dB,-0.839,-2.568
+E,0.685,clusters +6 dB,1.161,1.471
+E,0.685,sin válvula,-1.875,-1.238
+E,0.685,sin tracto,1.651,2.791
+E,0.685,una fuente (todo a la derecha),1.725,0.620
+E,0.685,sin ataque abrupto (envolvente simétrica),-0.266,-0.569
+E,0.685,mínimo,-1.829,-0.424
+E,0.685,clusters f0 constante,-1.005,-0.605
+E,0.685,clusters todos a la izquierda (sin alternancia),1.189,-0.261
+E,0.685,clusters todos a la derecha,1.725,0.620
+E,0.685,lados intercambiados,1.791,0.031
+E,0.685,f0 clusters x0.5,-3.330,-2.602
+E,0.685,magnitud válvula x0.5,1.284,-0.246
+E,0.685,liberación x0.5,1.089,-0.151
+E,0.685,presión x0.5,-0.426,-0.448
+E,0.685,c_q x0.5,0.473,-0.346
+E,0.685,b0 x0.5,0.606,-0.282
+E,0.685,f0 clusters x2.0,-1.918,-2.026
+E,0.685,magnitud válvula x2.0,-0.589,-0.220
+E,0.685,liberación x2.0,0.366,-0.508
+E,0.685,presión x2.0,0.716,0.264
+E,0.685,c_q x2.0,0.727,0.706
+E,0.685,b0 x2.0,0.491,-0.542
+A,0.7763,una fuente (todo a la izquierda),1.569,1.926
+A,0.7763,sin IPU,-0.784,-0.227
+B,0.8362,una fuente (todo a la izquierda),3.227,1.783
+B,0.8362,sin IPU,-0.038,-0.387
+C,0.7484,una fuente (todo a la izquierda),0.502,-1.232
+C,0.7484,sin IPU,-0.437,-1.287
+D,0.7983,una fuente (todo a la izquierda),1.587,-1.447
+D,0.7983,sin IPU,-1.496,-3.515
+E,0.685,una fuente (todo a la izquierda),1.233,0.466
+E,0.685,sin IPU,-1.923,-2.253

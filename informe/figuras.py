@@ -119,7 +119,7 @@ def fig_partitura():
 # ----------------------------------------------------------------------------- 4. los cinco cantos
 def fig_copias():
     fig, axs = plt.subplots(2, 5, figsize=(16 * CM, 6.4 * CM), sharey=True,
-                            gridspec_kw=dict(wspace=0.08, hspace=0.32, left=0.07, right=0.935, top=0.9,
+                            gridspec_kw=dict(wspace=0.16, hspace=0.32, left=0.07, right=0.935, top=0.9,
                                              bottom=0.17))
     for j, c in enumerate("ABCDE"):
         yr = oyente.real(c)
@@ -133,6 +133,14 @@ def fig_copias():
             if i == 0:
                 a.set_title(c, fontsize=10, color=TINTA, pad=3)
         axs[0, 0].set_yticks([0, 4, 8, 12])
+    for a in axs[:, 1:].ravel():          # columnas internas: sin eje y, las separa la línea
+        a.spines["left"].set_visible(False)
+        a.tick_params(axis="y", left=False)
+    # una línea vertical entre columnas: cada columna es un canto, real arriba y su copia abajo
+    for j in range(4):
+        x = (axs[0, j].get_position().x1 + axs[0, j + 1].get_position().x0) / 2
+        fig.add_artist(plt.Line2D([x, x], [axs[1, 0].get_position().y0 - 0.06, 0.99], color=GRIS, lw=0.8,
+                                  transform=fig.transFigure))
     for i, et in enumerate(("Reales", "Copias\nsintéticas")):
         axs[i, 0].set_ylabel("kHz", fontsize=8.5)
         axs[i, 4].text(1.04, 0.5, et, transform=axs[i, 4].transAxes, rotation=270, ha="left", va="center",

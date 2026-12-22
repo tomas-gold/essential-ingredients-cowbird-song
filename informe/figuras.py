@@ -16,7 +16,7 @@ from scipy import signal
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 sys.path.insert(0, str(RAIZ))
-from cowbird import canto, modelo, oyente   # noqa: E402
+from cowbird import canto, oyente   # noqa: E402
 
 TINTA, GRIS, VERDE, ROJO = "#263026", "#8a918a", "#5E7A59", "#B5523B"
 IZQ, DER = "#2F6DB3", "#D9822B"                       # lado izquierdo y derecho de la siringe
@@ -69,35 +69,6 @@ def fig_canto():
         ax.add_patch(plt.Rectangle((a, f0), b - a, f1 - f0, fill=False, ec=col, lw=1, ls=(0, (3, 2))))
         ax.text((a + b) / 2, f1 + 0.25, et, ha="center", va="bottom", color=col, fontsize=8.5)
     guardar(fig, "fig_canto")
-
-
-# ----------------------------------------------------------------------------- 2. los filtros del tracto
-def fig_filtros():
-    """Ganancia de la tráquea y de la boca: respuesta al impulso de las mismas funciones que usa sintetizar()."""
-    par = canto.parametros_canonicos("B")
-    fs = canto.FS * par.nsub
-    imp = np.zeros(2 ** 16)
-    imp[0] = 1.0
-    nT = int(round(2 * par.L_traquea / par.c_sonido * canto.FS)) * par.nsub
-    alfa = 1 - np.exp(-2 * np.pi * par.fc_reflexion / fs)
-    tr = modelo.traquea(imp, nT, par.r_traquea, alfa)
-    sos, _ = modelo.oec_sos(fs, **par.oec)
-    bo = signal.sosfilt(sos, imp)
-    f = np.fft.rfftfreq(len(imp), 1 / fs) / 1e3
-    m = (f >= 0.1) & (f <= 12.5)
-    db = lambda x: 20 * np.log10(np.abs(np.fft.rfft(x))[m] + 1e-20)
-    g_tr, g_bo = db(tr), db(bo)
-    fig, axs = plt.subplots(1, 2, figsize=(15 * CM, 4.6 * CM), sharex=True)
-    fig.subplots_adjust(left=0.1, right=0.99, bottom=0.24, top=0.88, wspace=0.28)
-    for a, g, tit in ((axs[0], g_tr, "(a) tráquea"), (axs[1], g_bo, "(b) boca")):
-        a.plot(f[m], g - g.max(), color=TINTA, lw=1.1)
-        a.set_ylim(-30, 3)
-        a.set_xlim(0, 12.5)
-        a.set_xticks([0, 2, 4, 6, 8, 10, 12])
-        a.set_xlabel("frecuencia (kHz)")
-        a.set_title(tit, fontsize=8.5, loc="left", pad=3)
-    axs[0].set_ylabel("ganancia (dB)")
-    guardar(fig, "fig_filtros")
 
 
 # ----------------------------------------------------------------------------- 3. la partitura
@@ -278,7 +249,6 @@ def fig_imitador(t0=247.55, t1=248.75):
 
 if __name__ == "__main__":
     fig_canto()
-    fig_filtros()
     fig_partitura()
     fig_copias()
     fig_barridos()

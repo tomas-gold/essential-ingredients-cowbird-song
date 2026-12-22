@@ -199,29 +199,38 @@ ABL = [("copia", "copia", "borde"),
        ("sin silbido", "sin silbido", None)]
 
 
+def _panel_variantes(csv, filas, nombre):
+    """Logit de cada variante, un punto por canto. filas: (etiqueta, variante en el csv)."""
+    datos = leer(csv)
+    n = len(filas)
+    h = 1.6 + 0.5 * n                        # alto en cm: margen fijo de 1.2 cm abajo para el eje
+    fig, a = plt.subplots(figsize=(11 * CM, h * CM))
+    fig.subplots_adjust(left=0.4, right=0.98, top=1 - 0.3 / h, bottom=1.2 / h)
+    a.axvspan(0, 9, color=OK, lw=0, zorder=0)
+    a.axvline(0, color=TINTA, lw=0.7, zorder=1)
+    for i, (_, v) in enumerate(filas):
+        x = np.clip([float(r["logit_m"]) for r in datos if r["variante"] == v], -9.5, 8.5)
+        a.scatter(x, np.full(len(x), n - 1 - i), s=22, c=[VERDE if u >= 0 else ROJO for u in x],
+                  edgecolors="white", linewidths=0.6, zorder=3)
+    a.set_xlim(-10, 9)
+    a.set_ylim(-0.6, n - 0.4)
+    a.set_xticks([-8, -4, 0, 4, 8])
+    a.set_xlabel(r"logit $\ell$")
+    a.set_yticks(range(n), [f[0] for f in filas][::-1])
+    a.tick_params(axis="y", length=0)
+    a.spines["left"].set_visible(False)
+    guardar(fig, nombre)
+
+
 def fig_ablaciones():
-    a1, a2 = leer("ablaciones.csv"), leer("silbido_en_el_borde.csv")
-    fig, axs = plt.subplots(1, 2, figsize=(15 * CM, 7 * CM), sharey=True,
-                            gridspec_kw=dict(wspace=0.08, left=0.3, right=0.99, top=0.9, bottom=0.15))
-    n = len(ABL)
-    for j, a in enumerate(axs):
-        a.axvspan(0, 9, color=OK, lw=0, zorder=0)
-        a.axvline(0, color=TINTA, lw=0.7, zorder=1)
-        for i, (_, v1, v2) in enumerate(ABL):
-            v = v1 if j == 0 else v2
-            if v is None:
-                continue
-            x = np.clip([float(r["logit_m"]) for r in (a1 if j == 0 else a2) if r["variante"] == v], -9.5, 8.5)
-            a.scatter(x, np.full(len(x), n - 1 - i), s=22, c=[VERDE if u >= 0 else ROJO for u in x],
-                      edgecolors="white", linewidths=0.6, zorder=3)
-        a.set_xlim(-10, 9)
-        a.set_xticks([-8, -4, 0, 4, 8])
-        a.set_xlabel(r"logit $\ell$")
-        a.set_title(["(a) canto completo", "(b) silbido en el borde"][j], fontsize=9, pad=5)
-        a.tick_params(axis="y", length=0)
-        a.spines["left"].set_visible(False)
-    axs[0].set_yticks(range(n), [r[0] for r in ABL][::-1])
-    guardar(fig, "fig_ablaciones")
+    _panel_variantes("ablaciones.csv", [(("canónico" if e == "copia" else e), v1) for e, v1, _ in ABL],
+                     "fig_ablaciones")
+
+
+def fig_borde():
+    _panel_variantes("silbido_en_el_borde.csv",
+                     [(("en el borde, sin cambios" if e == "copia" else e), v2) for e, _, v2 in ABL if v2],
+                     "fig_borde")
 
 
 # ----------------------------------------------------------------------------- 6d. el imitador
@@ -260,4 +269,5 @@ if __name__ == "__main__":
     fig_copias()
     fig_barridos()
     fig_ablaciones()
+    fig_borde()
     fig_imitador()

@@ -208,6 +208,8 @@ def _panel_variantes(csv, filas, nombre):
     fig.subplots_adjust(left=0.4, right=0.98, top=1 - 0.3 / h, bottom=1.2 / h)
     a.axvspan(0, 9, color=OK, lw=0, zorder=0)
     a.axvline(0, color=TINTA, lw=0.7, zorder=1)
+    for y in np.arange(n - 1) + 0.5:          # una raya entre cada variante
+        a.axhline(y, color=GRIS, lw=0.4, zorder=0.5)
     for i, (_, v) in enumerate(filas):
         x = np.clip([float(r["logit_m"]) for r in datos if r["variante"] == v], -9.5, 8.5)
         a.scatter(x, np.full(len(x), n - 1 - i), s=22, c=[VERDE if u >= 0 else ROJO for u in x],

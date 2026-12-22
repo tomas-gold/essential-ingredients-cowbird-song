@@ -118,7 +118,6 @@ def fig_partitura():
 
 # ----------------------------------------------------------------------------- 4. los cinco cantos
 def fig_copias():
-    cop = {r["canto"]: r for r in leer("copias.csv")}
     fig, axs = plt.subplots(2, 5, figsize=(16 * CM, 6.4 * CM), sharey=True,
                             gridspec_kw=dict(wspace=0.08, hspace=0.32, left=0.07, right=0.935, top=0.9,
                                              bottom=0.17))
@@ -126,13 +125,11 @@ def fig_copias():
         yr = oyente.real(c)
         ys, _ = canto.sintetizar(canto.parametros_canonicos(c))
         ys = oyente.a_48k(ys)[int(canto.DESFASE[c] * oyente.SR):]
-        for i, (y, l) in enumerate(((yr, cop[c]["logit_real"]), (ys, cop[c]["logit_copia"]))):
+        for i, y in enumerate((yr, ys)):
             a = axs[i, j]
             sono(a, y)
             a.set_xlim(0, 1.0)
             a.set_xticks([0, 0.5], ["0", "0.5"] if i == 1 else [])
-            a.text(0.03, 0.95, rf"$\ell={float(l):.1f}$", transform=a.transAxes, ha="left", va="top", fontsize=8,
-                   color=VERDE, bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
             if i == 0:
                 a.set_title(c, fontsize=10, color=TINTA, pad=3)
         axs[0, 0].set_yticks([0, 4, 8, 12])

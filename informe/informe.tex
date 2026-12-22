@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,enumitem,float,caption,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[section,below]{placeins}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{./}}
+\decimalpoint
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{4pt}
+
+\definecolor{tinta}{HTML}{263026}
+\definecolor{izq}{HTML}{2F6DB3}
+\definecolor{der}{HTML}{D9822B}
+\definecolor{verde}{HTML}{5E7A59}
+\definecolor{gris}{HTML}{8A918A}
+\definecolor{rojo}{HTML}{B5523B}
+
+\newcommand{\repourl}{https://github.com/tomas-gold/essential-ingredients-cowbird-song}
+\definecolor{azul}{HTML}{1F5FBF}
+\newcommand{\codl}[1]{\href{\repourl/blob/main/#1}{\texttt{\small #1}}}
+\newcommand{\cod}[2][]{\textcolor{azul}{(Código en repositorio: \codl{#2}#1)}}
+\newcommand{\paso}[1]{\textbf{#1}}
+
+\title{\vspace{-1.5cm}Ingredientes esenciales del canto del tordo\\[2pt]\large según BirdNET: métodos y experimentos}
+\author{Tomás Gold}
+\date{Diciembre 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\begin{center}
+\small Todo el código está en \href{\repourl}{\texttt{github.com/tomas-gold/essential-ingredients-cowbird-song}}.
+\end{center}
+
+\textbf{Pregunta.} ¿Qué ingredientes de un canto sintético de tordo (\emph{Molothrus ater}) hacen falta para que un clasificador entrenado con grabaciones reales, BirdNET, lo reconozca como tordo? Método: copiar cantos reales con un modelo físico, sacar o mover ingredientes de a uno y ver cuándo deja de ser un tordo.
+
+% =====================================================================
+\section{El canto del tordo}
+
+Dura alrededor de un segundo y tiene tres partes (Figura~\ref{fig:canto}):
+\begin{itemize}
+  \item \textbf{Clusters}: 2 a 4 grupos de 3 a 6 notas cortas ($\sim$30~ms), que alternan entre las dos fuentes de la siringe: graves a la izquierda ($\sim$1.3~kHz), agudas a la derecha ($\sim$2.7~kHz).
+  \item \textbf{IPU}: una nota de 10 a 12~kHz y $\sim$50~ms, del lado derecho.
+  \item \textbf{Silbido}: 0.2 a 0.3~s, del lado derecho, con saltos entre 5 y 12~kHz. Es lo más fuerte del canto.
+\end{itemize}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.8\textwidth]{fig_canto.pdf}
+  \caption{Un canto real (XC542581, B.~Wilcox, xeno-canto), con sus partes marcadas. Es el canto B de la Sección~\ref{sec:cantos}.}
+  \label{fig:canto}
+\end{figure}
+
+% =====================================================================
+\section{El modelo}
+\label{sec:modelo}
+
+Modelo de Goller, Cooper y Mindlin \cite{goller2025}, con la boca de Perl et al.\ \cite{perl2011}. \cod[ y \codl{cowbird/canto.py}]{cowbird/modelo.py}
+\[
+\left\{
+\begin{aligned}
+  \dot x_s &= \gamma_s\,y_s\\
+  \dot y_s &= \gamma_s\big[-k_s\,x_s-x_s^2\,y_s+(o_s\,\mu-b_0)\,y_s-\delta_s+\xi\big]\\
+  \dot\mu &= (\beta+\mu)\,\frac{\dot\eta}{1-\eta}-\frac{c_q}{1-\eta}\,\big(A_I+A_D\big)\sqrt{2\mu}\\
+  q_s &= \sqrt{2\mu}\;\dot x_s\\
+  P_i(t) &= q_I(t)+q_D(t)-r\,F\big[P_i\big]\big(t-2L/c\big)\\
+  P_{tr}(t) &= (1-r)\,P_i\big(t-L/c\big)\\
+  p &= h_b * P_{tr}
+\end{aligned}
+\right.
+\]
+\begin{itemize}
+  \item $s\in\{I,D\}$: lado izquierdo o derecho de la siringe; cada lado tiene sus labios y su válvula.
+  \item $x_s$, $y_s$: posición del labio y su velocidad (dividida por $\gamma_s$).
+  \item $\gamma_s$: escala temporal del labio; $\gamma_I=2\pi\cdot50$~s$^{-1}$, $\gamma_D=2\pi\cdot100$~s$^{-1}$ (el izquierdo es más lento).
+  \item $k_s(t)$: tensión del labio; fija la frecuencia, $f_0\simeq\gamma_s\sqrt{k_s}/2\pi$. Comando.
+  \item $\mu(t)$: presión del saco aéreo, en unidades de 0.5~kPa.
+  \item $o_s(t)$: 1 si la válvula del lado $s$ está abierta y el aire empuja sus labios, 0 si no. Comando.
+  \item $b_0=0.2$: disipación del labio; oscila solo si $o_s\mu>b_0$.
+  \item $\delta_s(t)$: fuerza de la válvula; cerrada vale $4k_s$ y deja el labio quieto en $x_s=-4$, abierta vale 0. Comando.
+  \item $\xi(t)$: ruido blanco de fuerza sobre los labios, de desvío 0.02.
+  \item $\eta(t)$: compresión del saco por los músculos espiratorios (el volumen es $V_0(1-\eta)$). Comando.
+  \item $\beta=200$: presión atmosférica en unidades de $\mu$.
+  \item $c_q=25$~s$^{-1}$: ritmo con que el saco se vacía por las vías abiertas.
+  \item $A_s(t)$: apertura de la vía del lado $s$; 1 abierta, 0 cerrada, 4 al inspirar entre pulsos. Comando.
+  \item $q_s$: caudal que modula el labio; es la fuente de sonido de cada lado.
+  \item $P_i$, $P_{tr}$: onda que entra a la tráquea y presión que sale de ella.
+  \item $L=5$~cm, $c=343$~m/s: largo de la tráquea y velocidad del sonido.
+  \item $r=0.65$: fracción de la onda que vuelve del final de la tráquea; refuerza las frecuencias que vuelven en fase.
+  \item $F$: pasa-bajos de 4~kHz sobre la onda que vuelve; las frecuencias altas salen en vez de volver.
+  \item $h_b$: filtro de la boca y el pico (circuito acústico de \cite{perl2011}): pasa-banda ancho centrado cerca de 5~kHz.
+  \item $p$: el sonido que sale del pico.
+\end{itemize}
+Los \textbf{comandos} ($k_s$, $\delta_s$, $o_s$, $A_s$, $\eta$) son lo que el ave controla; se eligen para cada canto (Sección~\ref{sec:copia}). Todo lo demás es fijo e igual en los cinco cantos.
+
+% =====================================================================
+\section{Cómo se copia un canto}
+\label{sec:copia}
+
+Un canto sintético es una \textbf{partitura}: una lista de notas y de pulsos respiratorios. Para copiar un canto real:
+\begin{enumerate}
+  \item \paso{Medir las notas.} Se marca cada nota $n$ con una caja (tiempo y banda) sobre el espectrograma; dentro se sigue el pico espectral. Salen su apertura $t_n$, su duración $d_n$ y su contorno de frecuencia $f_n(t)$. \cod{copiar/medir\_notas.py}
+  \item \paso{Asignar el lado} $s_n$, por frecuencia: menos de 2~kHz, izquierdo; de 2 a 4~kHz, derecho. IPU y silbido, derechos.
+  \item \paso{Tensión.} $k_s(t)$ se elige para que el labio dé $f_n(t)$, invirtiendo $f_0(k_s)$ con una corrección por la forma del ciclo. \cod[, función \texttt{k\_de\_f0}]{cowbird/canto.py}
+  \item \paso{Válvula.} La del lado $s_n$ abre en $t_n$ (en 0.05~ms) y cierra en $t_n+d_n$ (en 3~ms); de ahí salen $o_s$, $\delta_s$ y $A_s$.
+  \item \paso{Respiración.} $\eta(t)$ suma dos cosas:
+  \begin{itemize}
+    \item un \textbf{gesto por nota}: un coseno alzado de altura $\mu_n/\beta$ y duración $T_n$ (100~ms; 60~ms en las notas derechas de los clusters, 200~ms en el silbido), que empieza $0.42\,T_n$ antes de abrir la válvula ($0.2\,T_n$ en el silbido). En ese tramo todo está cerrado y la presión sube sin sonido;
+    \item pocos \textbf{pulsos espiratorios} $p$, cada uno sobre uno o dos clusters; el último cubre el silbido. Entre su inicio $t_0^p$ y su fin $t_1^p$ comprimen a ritmo constante, el que sostiene una presión $\mu_p$ con una válvula abierta. $t_0^p$ y $t_1^p$ se eligen a mano; $\mu_p$ va de 0.6 a 0.8 en los clusters y es 5 en el silbido. Entre pulsos, el ave inspira.
+  \end{itemize}
+  \item \paso{Volumen.} Se ajusta la altura $\mu_n$ de cada gesto para que el nivel de cada nota respecto del silbido sea el del canto real (cuatro vueltas, $\mu_n$ entre 0.4 y 6). \cod{copiar/ajustar\_presiones.py}
+  \item \paso{Sintetizar.} \texttt{canto.sintetizar(canto.parametros\_canonicos("B"))} devuelve el audio y las series internas.
+\end{enumerate}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig_partitura.pdf}
+  \caption{La copia del canto B. (a) La partitura: $f_0$ de cada nota y su lado. (b) Cuándo está abierta cada válvula. (c) La presión del saco: sube con todo cerrado antes de cada cluster y la sostiene el último pulso durante el silbido. (d) El canto sintético.}
+  \label{fig:partitura}
+\end{figure}
+
+% =====================================================================
+\section{Los cinco cantos copiados}
+\label{sec:cantos}
+
+Cinco cantos de cinco grabaciones de calidad A de xeno-canto, copiados con el método de la Sección~\ref{sec:copia} (Figura~\ref{fig:copias}). Las grabaciones se bajan y se cortan con un script \cod{descargar\_audio.py}.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{fig_copias.pdf}
+  \caption{Los cinco cantos: arriba el real, abajo la copia. A: XC645459 y B: XC542581 (B.~Wilcox); C: XC408771 (F.~Lambert); D: XC999447 (S.~Crabtree); E: XC767182 (R.~E.~Webster).}
+  \label{fig:copias}
+\end{figure}
+
+Llamamos \textbf{valores canónicos} de un canto a todos los valores de su copia: la partitura y los parámetros fijos. Son la mejor copia que tenemos del canto real, y por eso todo experimento parte de ellos y mide sus cambios respecto de ellos.
+
+% =====================================================================
+\section{El oyente: BirdNET}
+\label{sec:oyente}
+
+BirdNET GLOBAL 6K V2.4 \cite{kahl2021}: 6522 especies, entrada de 3~s a 48~kHz, sin filtro geográfico. \cod{cowbird/oyente.py}
+\begin{itemize}
+  \item \textbf{La medida es el logit} $\ell$ de \emph{M.~ater}. La confianza es $c=1/(1+e^{-\ell})$; usamos $\ell$ porque $c$ satura (0.98 y 0.99 son $\ell=4$ y 5).
+  \item Decimos que un canto es \textbf{reconocido} si $\ell\geq0$, es decir si $c\geq0.5$.
+  \item Cada condición se sintetiza con \textbf{4 semillas} del ruido del modelo y se reporta la media. También se puntúa sobre ruido de fondo de grabaciones de campo, a SNR 20~dB (columna \texttt{logit\_ruido\_m} de los resultados). \cod{cowbird/variantes.py}
+\end{itemize}
+
+Los cinco cantos reales y sus copias son reconocidos, con el tordo como especie más probable (Tabla~\ref{tab:cantos}).
+
+\begin{table}[!htb]
+  \centering\small
+  \begin{tabular}{lccccc}
+    \toprule
+    Canto & A & B & C & D & E \\
+    \midrule
+    $\ell$ del real & 4.8 & 6.1 & 6.6 & 4.4 & 5.4 \\
+    $\ell$ de la copia & 3.7 & 2.5 & 3.5 & 3.1 & 4.2 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Logit de BirdNET de los cinco cantos reales y de sus copias.\newline \cod{experimentos/e0\_copias.py}}
+  \label{tab:cantos}
+\end{table}
+
+% =====================================================================
+\section{Experimentos}
+
+Realizamos cuatro experimentos, tomando como punto de partida los valores canónicos de los cinco cantos (Sección~\ref{sec:cantos}).
+
+\subsection{Barridos de un parámetro}
+
+\textbf{Pregunta.} ¿Cuánto se puede mover cada parámetro antes de que el canto deje de ser un tordo?\\
+\cod{experimentos/e1\_barridos.py}
+
+\textbf{Pasos.}
+\begin{enumerate}
+  \item Elegir un parámetro (hay 23: válvula, tensiones, respiración, labios, tracto y partitura) y dejar los demás en su valor canónico.
+  \item Darle 21 valores en un rango amplio, que incluye valores no fisiológicos.
+  \item Sintetizar y puntuar cada valor, en los cinco cantos.
+  \item \textbf{Criterio}: el parámetro \emph{decide} en un canto si el logit cae debajo de 0 sin alejarse más de un factor 2 del valor canónico. Decide si lo hace en al menos 3 de los 5 cantos.
+\end{enumerate}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_barridos.pdf}
+  \caption{Tres de los 23 barridos. Logit contra el parámetro, un color por canto; punteado: valor canónico; azul: factor 2 a cada lado; verde: reconocido.}
+  \label{fig:barridos}
+\end{figure}
+
+\textbf{Resultado.} Deciden dos de 23, los dos del silbido: \textbf{su frecuencia} (5 de 5) y \textbf{su duración} (3 de 5). La frecuencia del lado derecho también decide, pero no es otro rasgo: mueve al silbido. Los otros 20, entre ellos la válvula, el tracto y la presión, no sacan a ningún canto del umbral (a lo sumo 1 de 5).
+
+\FloatBarrier
+\subsection{Ablaciones}
+
+\textbf{Pregunta.} ¿Qué pasa si un ingrediente directamente no está?\\
+\cod{experimentos/e2\_ablaciones.py}
+
+\textbf{Pasos.}
+\begin{enumerate}
+  \item Armar 30 variantes de cada canto: sacar una pieza del modelo (válvula, tracto, una fuente, el ataque abrupto), sacar una parte del canto (silbido, clusters, IPU) o deformar el contorno del silbido.
+  \item Sintetizar y puntuar cada variante.
+  \item Un ingrediente es \emph{necesario} si sin él el canto deja de ser reconocido.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.47\textwidth]{fig_ablaciones.pdf}
+  \caption{Ablaciones sobre los valores canónicos: logit de cada variante, un punto por canto. Verde: reconocido; rojo: no.}
+  \label{fig:ablaciones}
+\end{figure}
+
+\textbf{Resultado} (Figura~\ref{fig:ablaciones}).
+\begin{itemize}
+  \item \textbf{Sin silbido, ningún canto es un tordo} (5 de 5). Con un silbido de tono constante, tampoco. Los clusters solos no alcanzan en ninguno; el silbido solo alcanza en 4 de 5.
+  \item \textbf{Sin tracto, con una sola fuente, sin alternancia o sin ataque abrupto, los cinco siguen reconocidos.}
+  \item Sin válvula caen 3 de 5, pero no por el ataque: sin la presión que junta la válvula, el silbido se corta antes de terminar. \textbf{La válvula importa, pues indirectamente afecta al silbido.}
+\end{itemize}
+
+
+\FloatBarrier
+\subsection{El silbido en el borde}
+\label{sec:borde}
+
+\textbf{Pregunta.} El silbido domina: con él entero, sacar otra cosa no alcanza para perder el tordo. Si el silbido apenas alcanza, ¿deciden los demás ingredientes?\\
+\cod{experimentos/e3\_silbido\_en\_el\_borde.py}
+
+\textbf{Pasos.}
+\begin{enumerate}
+  \item En cada canto, bajar la frecuencia del silbido hasta donde el barrido da $\ell=0.5$ (el límite de reconocimiento).
+  \item Desde ese canto, repetir las ablaciones que no tocan el silbido y cambiar por un factor 2 los parámetros de la válvula, la respiración y los clusters.
+  \item \textbf{Criterio}: un cambio \emph{decide en el borde} si baja el logit más de 1 en al menos 3 de los 5 cantos.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.52\textwidth]{fig_borde.pdf}
+  \caption{Ablaciones con el silbido en el borde: logit de cada variante, un punto por canto. Verde: reconocido; rojo: no.}
+  \label{fig:borde}
+\end{figure}
+
+\textbf{Resultado} (Figura~\ref{fig:borde}).
+\begin{itemize}
+  \item \textbf{Deciden las notas previas al silbido}: sacar los clusters o la IPU (4 de 5) y cambiar la frecuencia de los clusters por un factor 2 (4 y 3 de 5).
+  \item \textbf{Decide la válvula} (5 de 5), otra vez a través de la presión del silbido.
+  \item \textbf{No deciden} el tracto, las dos fuentes, la alternancia, el ataque abrupto ni la fuerza o la velocidad de la válvula (1 de 5 como mucho).
+\end{itemize}
+
+
+\FloatBarrier
+\subsection{Un imitador}
+
+\textbf{Pregunta.} Si BirdNET reconoce al tordo casi solo por el silbido, ¿confunde con un tordo a otra especie que lo imite?\\
+\cod{experimentos/e4\_imitador.py}
+
+\textbf{Pasos.}
+\begin{enumerate}
+  \item Tomar una grabación de sinsonte (\emph{Mimus polyglottos}, XC321902, R.~E.~Webster) en la que el autor anota imitaciones de tordo a los 3:39.5 y 4:07.5.
+  \item Puntuar los 8 minutos en ventanas de 3~s que avanzan de a 0.5~s.
+  \item Ver dónde el tordo pasa el umbral.
+\end{enumerate}
+
+\textbf{Resultado} (Figura~\ref{fig:imitador}). De 960 ventanas, 4 pasan el umbral, todas en las dos imitaciones anotadas, con logit de hasta 5.2: tanto como un tordo real. \textbf{Lo que el sinsonte copia es el silbido, y por ende confunde a BirdNET.}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_imitador.pdf}
+  \caption{(a) Logit del tordo a lo largo de la grabación del sinsonte: solo pasa el umbral en las dos imitaciones anotadas (rojo). (b) La segunda imitación: el silbido copiado, a $\sim$6~kHz.}
+  \label{fig:imitador}
+\end{figure}
+
+% =====================================================================
+\section{Conclusión}
+
+Para BirdNET, un tordo es:
+\begin{enumerate}
+  \item \textbf{un silbido} con el contorno de frecuencias real, en valor absoluto y con su duración;
+  \item \textbf{con presión para sostenerlo} entero (en el modelo, la válvula como reservorio);
+  \item \textbf{precedido por otras notas}, que suman cuando el silbido apenas alcanza.
+\end{enumerate}
+El resto de la física del modelo (el ataque abrupto, el tracto, las dos fuentes, la alternancia) no cambia el reconocimiento. Eso dice qué le importa a este oyente, no al ave; un sinsonte que copia bien el silbido ya es un tordo para la red.
+
+Todo lo anterior está más detallado en el \textcolor{azul}{\href{\repourl}{repositorio}} (citado al comienzo), junto con el código, los resultados y el texto fuente de este informe. Con él, una persona con la ayuda de un asistente de IA puede recrear fácilmente cada paso: copiar un canto, correr los experimentos y regenerar las figuras.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{goller2025} F.~Goller, B.~G.~Cooper, G.~B.~Mindlin, Water-like timbral quality in birdsong arises from complex motor control of two sound sources, \emph{Curr. Biol.} \textbf{35}, 5915 (2025).
+\bibitem{perl2011} Y.~S.~Perl, E.~M.~Arneodo, A.~Amador, F.~Goller, G.~B.~Mindlin, Reconstruction of physiological instructions from Zebra finch song, \emph{Phys. Rev. E} \textbf{84}, 051909 (2011).
+\bibitem{kahl2021} S.~Kahl, C.~M.~Wood, M.~Eibl, H.~Klinck, BirdNET: a deep learning solution for avian diversity monitoring, \emph{Ecol. Inform.} \textbf{61}, 101236 (2021).
+\end{thebibliography}
+
+\end{document}

@@ -4,3 +4,7 @@ modelo/*.tflite
 modelo/*.txt
 copiar/notas_reales.csv
 copiar/contornos_reales.csv
+*.aux
+*.log
+*.out
+.venv/

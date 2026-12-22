@@ -1,64 +1,48 @@
 # Essential ingredients of cowbird song
 
-Código para sintetizar cantos del tordo de cabeza marrón (*Molothrus ater*) con un modelo físico de la siringe,
-copiar cantos reales y medir con BirdNET qué ingredientes del canto hacen falta para que suene a tordo.
+¿Qué ingredientes de un canto sintético de tordo de cabeza marrón (*Molothrus ater*) hacen falta para que
+BirdNET lo reconozca como tordo? Para responderlo se copian cinco cantos reales con un modelo físico de la
+siringe y se sacan o mueven ingredientes de a uno.
 
 T. Gold y G. B. Mindlin, Laboratorio de Sistemas Dinámicos, FCEN-UBA.
 
-## Qué hay
+- **El informe:** [`informe/informe_ingredientes_esenciales_tordo.pdf`](informe/informe_ingredientes_esenciales_tordo.pdf)
+  (7 páginas; fuente en `informe/informe.tex`).
+- **La guía completa del repositorio:** [`AGENTS.md`](AGENTS.md). Está pensada para leerla con un asistente de IA
+  (Codex, Claude Code, etc.), pero se lee bien de corrido. Trae el mapa de archivos, la puesta en marcha, los
+  valores esperados para comprobar que todo anda, cómo reproducir cada experimento y la equivalencia entre los
+  nombres del informe y los del código.
 
-| carpeta / archivo | qué es |
-|---|---|
-| `cowbird/modelo.py` | el integrador: labios (van der Pol con válvula), saco aéreo, tráquea y boca |
-| `cowbird/canto.py` | un canto = notas + pulsos respiratorios; `sintetizar(par)`; las partituras de los cantos A a E |
-| `cowbird/oyente.py` | BirdNET como oyente: logit de *M. ater*; fondo real para la prueba con ruido |
-| `cowbird/variantes.py` | los cambios que hacen los experimentos y la evaluación (4 semillas, limpio y con ruido) |
-| `descargar_audio.py` | baja de xeno-canto las grabaciones y corta los cinco cantos que se copian |
-| `copiar/` | cómo se copia un canto: `medir_notas.py` (tiempos y f0) y `ajustar_presiones.py` (volumen de cada nota) |
-| `experimentos/` | `e0_copias`, `e1_barridos`, `e2_ablaciones`, `e3_silbido_en_el_borde`, `e4_imitador` |
-| `resultados/` | los CSV que salen de cada experimento |
+## Resultado en una línea
 
-## Instalar
+Para BirdNET, un tordo es un silbido con su contorno de frecuencias real, con presión para sostenerlo y
+precedido por otras notas. El resto de la física del modelo no cambia el reconocimiento. Un sinsonte que copia
+el silbido ya pasa por tordo.
+
+## Arranque rápido
 
 ```
 python -m venv .venv
-.venv/Scripts/pip install -r requirements.txt      # en Linux/Mac: .venv/bin/pip
+.venv/Scripts/pip install -r requirements.txt          # Linux/Mac: .venv/bin/pip
+# copiar los dos archivos de BirdNET V2.4 a modelo/ (ver modelo/LEEME.md)
+XC_API_KEY=<key de xeno-canto> python descargar_audio.py
+python experimentos/e0_copias.py                       # control: reales y copias, ~1 min
 ```
-
-Además hacen falta:
-1. **El modelo de BirdNET** en `modelo/` (ver `modelo/LEEME.md`).
-2. **Los audios**: `XC_API_KEY=<key de xeno-canto> python descargar_audio.py`. No se versionan; son de sus autores
-   (licencias CC de xeno-canto).
-
-## Sintetizar un canto
 
 ```python
-import soundfile as sf
 from cowbird import canto
-
-par = canto.parametros_canonicos("B")                 # la copia del canto B
-y, series = canto.sintetizar(par)                      # audio a 44.1 kHz y series internas (x, P, delta, ...)
-sf.write("B.wav", y, canto.FS)
-
-y2, _ = canto.sintetizar(canto.parametros_canonicos("B", sin_valvula=True))   # una ablación
+y, series = canto.sintetizar(canto.parametros_canonicos("B"))   # la copia del canto B, a 44.1 kHz
 ```
 
-## Copiar un canto
+## Qué hay
 
-1. Marcar cada nota con una caja (tiempo y banda de frecuencia) en `copiar/medir_notas.py` y correrlo: da inicio,
-   duración y f0 de cada nota.
-2. Escribir la partitura en `cowbird/canto.py`: lado de cada nota (menos de 2 kHz izquierdo, de 2 a 4 kHz derecho;
-   IPU y silbido derechos), tiempos, f0 y pulsos espiratorios.
-3. `python copiar/ajustar_presiones.py B` ajusta el volumen de cada nota; la tupla que imprime va en `PRESION_B`.
+| carpeta | qué es |
+|---|---|
+| `cowbird/` | el modelo (`modelo.py`), la partitura y la síntesis (`canto.py`), BirdNET (`oyente.py`), las variantes (`variantes.py`) |
+| `copiar/` | cómo se copia un canto real: medir las notas y ajustar el volumen |
+| `experimentos/` | `e0` control, `e1` barridos, `e2` ablaciones, `e3` silbido en el borde, `e4` imitador |
+| `resultados/` | los CSV de cada experimento |
+| `informe/` | el informe, su fuente y `figuras.py` |
 
-## Reproducir los experimentos
-
-```
-python experimentos/e0_copias.py                # control: reales y copias        (~1 min)
-python experimentos/e1_barridos.py              # 23 parámetros x 21 valores      (horas)
-python experimentos/e2_ablaciones.py            # 30 ablaciones
-python experimentos/e3_silbido_en_el_borde.py   # usa resultados/barridos.csv
-python experimentos/e4_imitador.py              # sinsonte que imita al tordo
-```
-
-`NPROC` fija cuántos procesos corren en paralelo (8 por defecto). `python -m cowbird.variantes` es un chequeo rápido.
+Los audios de xeno-canto y los archivos de BirdNET no se versionan, por sus licencias. `descargar_audio.py` y
+`modelo/LEEME.md` explican cómo conseguirlos.

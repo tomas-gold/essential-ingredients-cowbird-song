@@ -120,8 +120,8 @@ def fig_partitura():
 def fig_copias():
     cop = {r["canto"]: r for r in leer("copias.csv")}
     fig, axs = plt.subplots(2, 5, figsize=(16 * CM, 6.4 * CM), sharey=True,
-                            gridspec_kw=dict(wspace=0.08, hspace=0.32, left=0.075, right=0.99, top=0.9,
-                                             bottom=0.14))
+                            gridspec_kw=dict(wspace=0.08, hspace=0.32, left=0.07, right=0.935, top=0.9,
+                                             bottom=0.17))
     for j, c in enumerate("ABCDE"):
         yr = oyente.real(c)
         ys, _ = canto.sintetizar(canto.parametros_canonicos(c))
@@ -136,9 +136,11 @@ def fig_copias():
             if i == 0:
                 a.set_title(c, fontsize=10, color=TINTA, pad=3)
         axs[0, 0].set_yticks([0, 4, 8, 12])
-    axs[0, 0].set_ylabel("real\nkHz", fontsize=8.5)
-    axs[1, 0].set_ylabel("copia\nkHz", fontsize=8.5)
-    fig.text(0.53, 0.02, "tiempo (s)", ha="center")
+    for i, et in enumerate(("Reales", "Copias\nsintéticas")):
+        axs[i, 0].set_ylabel("kHz", fontsize=8.5)
+        axs[i, 4].text(1.04, 0.5, et, transform=axs[i, 4].transAxes, rotation=270, ha="left", va="center",
+                       color=VERDE, fontsize=9, multialignment="center")
+    fig.text(0.5, 0.005, "tiempo (s)", ha="center", va="bottom")
     guardar(fig, "fig_copias")
 
 
